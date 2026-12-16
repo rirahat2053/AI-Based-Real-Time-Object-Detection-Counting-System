@@ -53,8 +53,8 @@ st.title("🎯 AI-Based Real-Time Object Detection & Counting")
 st.caption("YOLO + ByteTrack + OpenCV · unique-ID tracking · line-crossing IN/OUT counts · CSV export")
 
 c1, c2, _ = st.columns([1, 1, 4])
-start = c1.button("▶️ Start", type="primary", use_container_width=True)
-stop = c2.button("⏹️ Stop", use_container_width=True)
+start = c1.button("▶️ Start", type="primary", width="stretch")
+stop = c2.button("⏹️ Stop", width="stretch")
 
 if "running" not in st.session_state:
     st.session_state.running = False
@@ -87,7 +87,7 @@ def render_stats(processor: FrameProcessor) -> None:
     in_slot.metric("IN ⬇️", counter.total_in)
     out_slot.metric("OUT ⬆️", counter.total_out)
     df = pd.DataFrame(counter.summary_rows(), columns=["class", "unique_objects", "in", "out"])
-    table_slot.dataframe(df, hide_index=True, use_container_width=True)
+    table_slot.dataframe(df, hide_index=True, width="stretch")
     if not df.empty:
         chart_slot.bar_chart(df.set_index("class")[["unique_objects", "in", "out"]])
 
@@ -146,7 +146,7 @@ if st.session_state.running:
             annotated, _, _ = processor.process(frame, fps)
             st.session_state.last_frame = cv2.cvtColor(annotated, cv2.COLOR_BGR2RGB)
             frame_slot.image(st.session_state.last_frame, channels="RGB",
-                             use_container_width=True)
+                             width="stretch")
 
             if processor.frame_idx % 5 == 0:
                 render_stats(processor)
@@ -162,7 +162,7 @@ if st.session_state.running:
 if "processor" in st.session_state:
     processor = st.session_state.processor
     if "last_frame" in st.session_state:
-        frame_slot.image(st.session_state.last_frame, channels="RGB", use_container_width=True)
+        frame_slot.image(st.session_state.last_frame, channels="RGB", width="stretch")
     render_stats(processor)
 
     st.divider()
@@ -172,11 +172,11 @@ if "processor" in st.session_state:
 
     d1, d2 = st.columns(2)
     d1.download_button("⬇️ Download summary CSV", summary_df.to_csv(index=False),
-                       "object_count_summary.csv", "text/csv", use_container_width=True)
+                       "object_count_summary.csv", "text/csv", width="stretch")
     d2.download_button("⬇️ Download crossing events CSV", events_df.to_csv(index=False),
-                       "object_crossing_events.csv", "text/csv", use_container_width=True)
+                       "object_crossing_events.csv", "text/csv", width="stretch")
 
     with st.expander(f"Crossing event log ({len(events_df)} events)"):
-        st.dataframe(events_df, hide_index=True, use_container_width=True)
+        st.dataframe(events_df, hide_index=True, width="stretch")
 else:
     frame_slot.info("Choose a source in the sidebar and press **▶️ Start**.")
