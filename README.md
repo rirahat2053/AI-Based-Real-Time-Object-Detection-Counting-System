@@ -58,6 +58,10 @@ pip install -r requirements.txt
 
 The YOLO weights download automatically on the first run.
 
+### One-click (Windows)
+
+Double-click **`run_project.bat`** — it creates a virtual environment, installs everything, runs the tests and opens the dashboard.
+
 ### Dashboard
 
 ```bash
