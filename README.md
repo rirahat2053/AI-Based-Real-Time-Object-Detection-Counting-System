@@ -49,8 +49,8 @@ flowchart LR
 ## 🚀 Getting started
 
 ```bash
-git clone https://github.com/rirahat2053/ML-project-1.git
-cd ML-project-1
+git clone https://github.com/rirahat2053/AI-Based-Real-Time-Object-Detection-Counting-System.git
+cd AI-Based-Real-Time-Object-Detection-Counting-System
 python -m venv venv
 # Windows: venv\Scripts\activate   |   macOS/Linux: source venv/bin/activate
 pip install -r requirements.txt
@@ -140,6 +140,10 @@ pytest -q
 - Polygon zones (count objects inside an area)
 - Speed estimation for vehicles
 - Fine-tune YOLO on Bangladeshi traffic (CNG, rickshaw, leguna)
+
+## 📜 License
+
+Released under the [AGPL-3.0](LICENSE) license, the same license as the Ultralytics YOLO models it uses.
 
 ## 👤 Author
 
