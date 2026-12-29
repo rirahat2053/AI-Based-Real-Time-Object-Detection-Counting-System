@@ -139,9 +139,9 @@ if st.session_state.running:
             if not ok:
                 finished = True
                 break
-                h, w = frame.shape[:2]
-                if w > MAX_WIDTH:
-                    frame = cv2.resize(frame, (MAX_WIDTH, int(h * MAX_WIDTH / w)))
+            h, w = frame.shape[:2]
+            if w > MAX_WIDTH:
+                frame = cv2.resize(frame, (MAX_WIDTH, int(h * MAX_WIDTH / w)))
 
             annotated, _, _ = processor.process(frame, fps)
             st.session_state.last_frame = cv2.cvtColor(annotated, cv2.COLOR_BGR2RGB)
